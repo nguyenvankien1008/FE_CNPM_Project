@@ -1,0 +1,99 @@
+<div class="reports-page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h2>📊 Thống kê</h2>
+      <p>Tổng quan hoạt động kinh doanh</p>
+    </div>
+
+    <select class="filter">
+      <option>Tháng này</option>
+      <option>Quý này</option>
+      <option>Năm nay</option>
+    </select>
+  </div>
+
+  <!-- KPI -->
+  <div class="kpi-grid">
+    <div class="card revenue">
+      <p>Doanh thu</p>
+      <h2>{{ formatPrice(summary?.totalRevenue || 0) }}</h2>
+    </div>
+
+    <div class="card orders">
+      <p>Tổng đơn</p>
+      <h2>{{ summary?.totalOrders || 0 }}</h2>
+    </div>
+
+    <div class="card users">
+      <p>Khách hàng</p>
+      <h2>{{ summary?.totalUsers || 0 }}</h2>
+    </div>
+
+    <div class="card flights">
+      <p>Chuyến bay</p>
+      <h2>{{ topFlights.length }}</h2>
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div class="charts">
+
+    <!-- Revenue -->
+    <div class="chart-card">
+      <h3>📈 Doanh thu theo tháng</h3>
+
+      <div class="chart-container">
+
+        <!-- Y AXIS -->
+        <div class="y-axis">
+          <span>{{ formatPrice(getMaxRevenue()) }}</span>
+          <span>{{ formatPrice(getMaxRevenue() / 2) }}</span>
+          <span>0</span>
+        </div>
+
+        <!-- CHART -->
+        <div class="chart">
+          <div
+            class="bar"
+            *ngFor="let m of monthlyRevenue"
+            [style.height.%]="(m[1] / getMaxRevenue()) * 100">
+
+            <span class="value" *ngIf="m[1] > 0">
+              {{ formatPrice(m[1]) }}
+            </span>
+
+            <span class="label">T{{ m[0] }}</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Top Flights -->
+    <div class="chart-card">
+      <h3>✈️ Chuyến bay bán chạy</h3>
+
+      <ul class="top-list" *ngIf="topFlights.length > 0; else empty">
+        <li *ngFor="let f of topFlights">
+          <div>
+            <b>{{ f.flightCode }}</b><br>
+            <small>{{ f.fromAirport }} → {{ f.toAirport }}</small>
+          </div>
+
+          <div>
+            <strong>{{ f.totalTickets }} vé</strong><br>
+            <small>{{ formatPrice(f.totalRevenue) }}</small>
+          </div>
+        </li>
+      </ul>
+
+      <ng-template #empty>
+        <p class="empty">Không có dữ liệu</p>
+      </ng-template>
+    </div>
+
+  </div>
+
+</div>

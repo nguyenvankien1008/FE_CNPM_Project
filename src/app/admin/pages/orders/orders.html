@@ -1,0 +1,177 @@
+<div class="orders-page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h2>📦 Đơn đặt vé</h2>
+      <p>Quản lý tất cả đơn đặt vé của khách hàng</p>
+    </div>
+
+    <div class="summary">
+      <div class="box">
+        <strong>{{ payments.length }}</strong>
+        <span>Tổng đơn</span>
+      </div>
+
+      <div class="box paid">
+        <strong>{{ paidCount }}</strong>
+        <span>Đã thanh toán</span>
+      </div>
+
+      <div class="box pending">
+        <strong>{{ pendingCount }}</strong>
+        <span>Chờ xử lý</span>
+      </div>
+
+      <div class="box cancel">
+        <strong>{{ failedCount }}</strong>
+        <span>Đã hủy</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+<input
+  [(ngModel)]="searchText"
+  (input)="search()"
+  placeholder="Nhập mã đơn..." />
+ <button (click)="search()">Tìm kiếm</button>
+<select [(ngModel)]="selectedStatus" (change)="filter()">
+    <option value="">Tất cả</option>
+    <option value="PAID">Đã thanh toán</option>
+    <option value="PENDING">Đang chờ</option>
+    <option value="CANCELLED">Đã hủy</option>
+  </select>
+  </div>
+
+  <!-- Table -->
+  <div class="table-box">
+    <table>
+
+      <thead>
+        <tr>
+          <th>Mã đơn</th>
+          <th>Khách</th>
+          <th>Chuyến</th>
+          <th>Ngày đặt</th>
+          <th>Tổng tiền</th>
+          <th>Trạng thái</th>
+          <th>Hành động</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let p of payments">
+
+          <td>{{ p.orderCode }}</td>
+
+          <td>{{ p.passengerName }}</td>
+
+          <td>{{ p.flightCode }}</td>
+
+          <td>{{ formatDate(p.createdAt) }}</td>
+
+          <td>{{ formatPrice(p.amount) }}</td>
+
+          <td>
+            <span class="badge"
+                  [ngClass]="{
+                    'success': p.status === 'PAID',
+                    'pending': p.status === 'PENDING',
+                    'cancel': p.status === 'CANCELLED'
+                  }">
+              <!-- {{ p.status }} -->
+{{
+    p.status === 'PAID' ? 'Đã thanh toán' :
+    p.status === 'PENDING' ? 'Chờ thanh toán' :
+    'Đã hủy'
+  }}
+
+<td>
+  <span *ngIf="p.paidAt; else notPaid">
+    {{ formatDate(p.paidAt) }}
+  </span>
+
+  <ng-template #notPaid>
+    ---
+  </ng-template>
+</td>
+
+            </span>
+          </td>
+
+          <td>
+           <button class="view" (click)="openBill(p)">
+  Xem
+</button>
+
+           <span *ngIf="p.status === 'CANCELLED'" class="expired">
+  Đã hết hạn
+</span>
+<div class="modal-overlay" *ngIf="showBill">
+
+  <div class="modal">
+
+    <h2>📄 HÓA ĐƠN CHI TIẾT</h2>
+
+    <div class="bill-row">
+      <strong>Mã đơn:</strong>
+      <span>{{ selectedPayment?.orderCode }}</span>
+    </div>
+
+    <div class="bill-row">
+      <strong>Ngày đặt:</strong>
+      <span>{{ formatDate(selectedPayment?.createdAt) }}</span>
+    </div>
+
+<div class="bill-row" *ngIf="selectedPayment?.paidAt">
+  <strong>Thanh toán lúc:</strong>
+  <span>{{ formatDate(selectedPayment?.paidAt) }}</span>
+</div>
+    <div class="bill-row">
+      <strong>Khách hàng:</strong>
+      <span>{{ selectedPayment?.passengerName }}</span>
+    </div>
+
+    <div class="bill-row">
+      <strong>Số điện thoại:</strong>
+      <span>{{ selectedPayment?.phone }}</span>
+    </div>
+
+    <div class="bill-row">
+      <strong>Email:</strong>
+      <span>{{ selectedPayment?.email }}</span>
+    </div>
+
+    <div class="bill-row">
+      <strong>Flight code:</strong>
+      <span>{{ selectedPayment?.flightCode }}</span>
+    </div>
+
+    <div class="bill-row">
+      <strong>Seat:</strong>
+      <span>{{ selectedPayment?.seatNumber || 'N/A' }}</span>
+    </div>
+
+    <div class="bill-row">
+      <strong>Tổng tiền:</strong>
+      <span>{{ formatPrice(selectedPayment?.amount) }}</span>
+    </div>
+
+    <div class="bill-actions">
+      <button (click)="closeBill()">Đóng</button>
+    </div>
+
+  </div>
+
+</div>
+          </td>
+
+        </tr>
+      </tbody>
+
+    </table>
+  </div>
+
+</div>

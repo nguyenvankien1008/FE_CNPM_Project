@@ -1,0 +1,57 @@
+<section class="register">
+  <div class="card">
+    <h1>Đăng ký</h1>
+    <p class="subtitle">Tạo tài khoản mới</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <!-- Full name -->
+      <div class="form-field">
+        <label>Họ và tên</label>
+        <input type="text" formControlName="username" />
+
+        <div class="error" *ngIf="f['username'].touched && f['username'].invalid">
+          Vui lòng nhập họ tên
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="form-field">
+        <label>Email</label>
+        <input type="email" formControlName="email" />
+
+        <div class="error" *ngIf="f['email'].touched && f['email'].invalid">
+          <span *ngIf="f['email'].errors?.['required']">Vui lòng nhập email</span>
+          <span *ngIf="f['email'].errors?.['email']">Email không hợp lệ</span>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="form-field">
+        <label>Mật khẩu</label>
+        <input type="password" formControlName="password" />
+
+        <div class="error" *ngIf="f['password'].touched && f['password'].invalid">
+          Mật khẩu tối thiểu 6 ký tự
+        </div>
+      </div>
+
+      <!-- Confirm -->
+      <div class="form-field">
+        <label>Xác nhận mật khẩu</label>
+        <input type="password" formControlName="confirmPassword" />
+      </div>
+
+      <!-- Agree -->
+      <label class="checkbox">
+        <input type="checkbox" formControlName="agree" />
+        Tôi đồng ý với điều khoản
+      </label>
+
+      <div class="error" *ngIf="f['agree'].touched && f['agree'].invalid">
+        Bạn phải đồng ý điều khoản
+      </div>
+
+      <button type="submit">Đăng ký</button>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,675 @@
+<div class="service-page">
+
+  <!-- ================================================ -->
+  <!-- ================= TOP BAR ====================== -->
+  <!-- ================================================ -->
+
+  <div class="top-bar">
+
+    <div>
+
+      {{
+        returnFlight
+          ? 'CHUYẾN BAY KHỨ HỒI'
+          : 'CHUYẾN BAY MỘT CHIỀU'
+      }}
+
+      |
+
+      {{ passengerCount }} Hành khách
+
+      <div class="route">
+
+        {{ departFlight?.fromAirport }}
+        →
+
+        {{ departFlight?.toAirport }}
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ================================================ -->
+  <!-- ================= MAIN CONTENT ================= -->
+  <!-- ================================================ -->
+
+  <div class="main-content">
+
+    <!-- ============================================== -->
+    <!-- ================= LEFT ======================= -->
+    <!-- ============================================== -->
+
+    <div class="service-list">
+
+      <!-- ========================================== -->
+      <!-- =============== GHẾ ĐI =================== -->
+      <!-- ========================================== -->
+
+      <div
+        class="service-card"
+        (click)="openSeatSelection('DEPART')">
+
+        <div class="icon">
+          💺
+        </div>
+
+        <div class="content">
+
+          <h4>
+            Ghế chuyến đi
+          </h4>
+
+          <p>
+            Chọn ghế cho chiều đi
+          </p>
+
+        </div>
+
+        <div class="price">
+
+          {{ departSeats.length }}
+          ghế
+
+        </div>
+
+      </div>
+
+      <!-- ========================================== -->
+      <!-- =============== GHẾ VỀ =================== -->
+      <!-- ========================================== -->
+
+      <div
+        class="service-card"
+        *ngIf="returnFlight"
+        (click)="openSeatSelection('RETURN')">
+
+        <div class="icon">
+          🔁
+        </div>
+
+        <div class="content">
+
+          <h4>
+            Ghế chuyến về
+          </h4>
+
+          <p>
+            Chọn ghế cho chiều về
+          </p>
+
+        </div>
+
+        <div class="price">
+
+          {{ returnSeats.length }}
+          ghế
+
+        </div>
+
+      </div>
+
+      <!-- ========================================== -->
+      <!-- =============== BAGGAGE ================== -->
+      <!-- ========================================== -->
+
+      <div
+        class="service-card"
+        (click)="openBaggageSelection()">
+
+        <div class="icon">
+          🧳
+        </div>
+
+        <div class="content">
+
+          <h4>
+            Hành lý ký gửi
+          </h4>
+
+          <p>
+            Thêm hành lý cho chuyến bay
+          </p>
+
+        </div>
+
+        <div class="price">
+
+          {{ baggagePrice | number }}
+          VND
+
+        </div>
+
+      </div>
+
+      <!-- ========================================== -->
+      <!-- ================= MEAL =================== -->
+      <!-- ========================================== -->
+
+      <div
+        class="service-card"
+        (click)="openMealSelection()">
+
+        <div class="icon">
+          🍱
+        </div>
+
+        <div class="content">
+
+          <h4>
+            Suất ăn
+          </h4>
+
+          <p>
+            Suất ăn nóng trên máy bay
+          </p>
+
+        </div>
+
+        <div class="price">
+
+          {{ mealPrice | number }}
+          VND
+
+        </div>
+
+      </div>
+
+      <!-- ========================================== -->
+      <!-- ============== INSURANCE ================= -->
+      <!-- ========================================== -->
+
+      <div
+        class="service-card"
+        (click)="openInsuranceSelection()">
+
+        <div class="icon">
+          🛡
+        </div>
+
+        <div class="content">
+
+          <h4>
+            Bảo hiểm
+          </h4>
+
+          <p>
+            Bảo vệ chuyến đi của bạn
+          </p>
+
+        </div>
+
+        <div class="price">
+
+          {{ insurancePrice | number }}
+          VND
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ============================================== -->
+    <!-- ================= RIGHT ====================== -->
+    <!-- ============================================== -->
+
+    <div class="booking-summary">
+
+      <div class="summary-header">
+
+        THÔNG TIN ĐẶT CHỖ
+
+      </div>
+
+      <div class="summary-body">
+
+        <!-- ======================================== -->
+        <!-- ============== CHUYẾN ĐI =============== -->
+        <!-- ======================================== -->
+
+        <div class="trip-box">
+
+          <div class="trip-title">
+
+            ✈ Chuyến đi
+
+          </div>
+
+          <div class="summary-row">
+
+            <span>
+              Tuyến bay
+            </span>
+
+            <strong>
+
+              {{ departFlight?.fromAirport }}
+              →
+
+              {{ departFlight?.toAirport }}
+
+            </strong>
+
+          </div>
+
+          <!-- TIME -->
+
+          <div class="flight-time">
+
+            <!-- FROM -->
+
+            <div
+              class="time-block"
+              *ngIf="isValidDate(departFlight?.departureDateTime)">
+
+              <div class="time">
+
+                {{
+                  departFlight?.departureDateTime
+                  | date:'HH:mm'
+                }}
+
+              </div>
+
+              <div class="date">
+
+                {{
+                  departFlight?.departureDateTime
+                  | date:'dd/MM/yyyy'
+                }}
+
+              </div>
+
+              <div class="airport">
+
+                {{ departFlight?.fromAirport }}
+
+              </div>
+
+            </div>
+
+            <!-- LINE -->
+
+            <div class="line">
+
+              ✈
+
+            </div>
+
+            <!-- TO -->
+
+            <div
+              class="time-block"
+              *ngIf="isValidDate(departFlight?.arrivalDateTime)">
+
+              <div class="time">
+
+                {{
+                  departFlight?.arrivalDateTime
+                  | date:'HH:mm'
+                }}
+
+              </div>
+
+              <div class="date">
+
+                {{
+                  departFlight?.arrivalDateTime
+                  | date:'dd/MM/yyyy'
+                }}
+
+              </div>
+
+              <div class="airport">
+
+                {{ departFlight?.toAirport }}
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="summary-row">
+
+            <span>
+              Hạng vé
+            </span>
+
+            <strong>
+
+              {{ departSeatClass }}
+
+            </strong>
+
+          </div>
+
+        </div>
+
+        <!-- ======================================== -->
+        <!-- ============== CHUYẾN VỀ =============== -->
+        <!-- ======================================== -->
+
+        <div
+          class="trip-box"
+          *ngIf="returnFlight">
+
+          <div class="trip-title">
+
+            🔁 Chuyến về
+
+          </div>
+
+          <div class="summary-row">
+
+            <span>
+              Tuyến bay
+            </span>
+
+            <strong>
+
+              {{ returnFlight?.fromAirport }}
+              →
+
+              {{ returnFlight?.toAirport }}
+
+            </strong>
+
+          </div>
+
+          <!-- TIME -->
+
+          <div class="flight-time">
+
+            <!-- FROM -->
+
+            <div
+              class="time-block"
+              *ngIf="isValidDate(returnFlight?.departureDateTime)">
+
+              <div class="time">
+
+                {{
+                  returnFlight?.departureDateTime
+                  | date:'HH:mm'
+                }}
+
+              </div>
+
+              <div class="date">
+
+                {{
+                  returnFlight?.departureDateTime
+                  | date:'dd/MM/yyyy'
+                }}
+
+              </div>
+
+              <div class="airport">
+
+                {{ returnFlight?.fromAirport }}
+
+              </div>
+
+            </div>
+
+            <!-- LINE -->
+
+            <div class="line">
+
+              ✈
+
+            </div>
+
+            <!-- TO -->
+
+            <div
+              class="time-block"
+              *ngIf="isValidDate(returnFlight?.arrivalDateTime)">
+
+              <div class="time">
+
+                {{
+                  returnFlight?.arrivalDateTime
+                  | date:'HH:mm'
+                }}
+
+              </div>
+
+              <div class="date">
+
+                {{
+                  returnFlight?.arrivalDateTime
+                  | date:'dd/MM/yyyy'
+                }}
+
+              </div>
+
+              <div class="airport">
+
+                {{ returnFlight?.toAirport }}
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="summary-row">
+
+            <span>
+              Hạng vé
+            </span>
+
+            <strong>
+
+              {{ returnSeatClass }}
+
+            </strong>
+
+          </div>
+
+        </div>
+
+        <!-- ======================================== -->
+        <!-- ================= PRICE ================= -->
+        <!-- ======================================== -->
+
+        <div class="summary-row">
+
+          <span>
+            Giá vé
+          </span>
+
+          <strong>
+
+            {{ basePrice | number }}
+            VND
+
+          </strong>
+
+        </div>
+
+        <!-- ======================================== -->
+        <!-- =============== SERVICES ================ -->
+        <!-- ======================================== -->
+
+        <div class="summary-row service-block">
+
+          <span>
+            Dịch vụ
+          </span>
+
+          <div class="service-detail">
+
+            <!-- EMPTY -->
+
+            <div
+              *ngIf="services.length === 0"
+              class="empty-service">
+
+              Chưa chọn dịch vụ nào
+
+            </div>
+
+            <!-- LIST -->
+
+            <div
+              *ngFor="let s of services"
+              class="service-item">
+
+              <div class="left">
+
+                {{ s.name }}
+
+              </div>
+
+              <div class="right">
+
+                {{ s.price | number }}
+                VND
+
+                <span
+                  class="remove"
+                  (click)="removeService(s)">
+
+                  ✕
+
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <hr>
+
+        <!-- ======================================== -->
+        <!-- ================= TOTAL ================= -->
+        <!-- ======================================== -->
+
+        <div class="summary-row total">
+
+          <span>
+            Tổng tiền
+          </span>
+
+          <strong>
+
+            {{ totalPrice | number }}
+            VND
+
+          </strong>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ================================================ -->
+  <!-- ================= BOTTOM BAR =================== -->
+  <!-- ================================================ -->
+
+  <div class="bottom-bar">
+
+    <button (click)="goBack()">
+
+      Quay lại
+
+    </button>
+
+    <button
+      class="next-btn"
+      (click)="goNext()">
+
+      Đi tiếp
+
+    </button>
+
+  </div>
+
+</div>
+
+<!-- ================================================ -->
+<!-- ================= OVERLAY ====================== -->
+<!-- ================================================ -->
+
+<div
+  class="overlay"
+  *ngIf="
+    showSeat
+    ||
+    showMeal
+    ||
+    showBaggage
+    ||
+    showInsurance
+  ">
+
+</div>
+
+
+<app-seat-selection
+
+  *ngIf="showSeat"
+
+  [attr.data-type]="currentFlightType"
+
+  [scheduleId]="selectedScheduleId"
+
+  [flight]="
+    currentFlightType === 'DEPART'
+      ? departFlight
+      : returnFlight
+  "
+
+  [seatPrice]="seatPrice"
+
+  [passengers]="passengers"
+
+  (closeSidebar)="showSeat=false"
+
+  (selectSeatEvent)="onSeatSelected($event)">
+
+</app-seat-selection>
+
+
+<app-baggage-selection
+
+  *ngIf="showBaggage"
+
+  (closeSidebar)="showBaggage=false"
+
+  (selectBaggage)="addBaggage($event)">
+
+</app-baggage-selection>
+
+
+<app-meal-selection
+
+  *ngIf="showMeal"
+
+  (closeSidebar)="showMeal=false"
+
+  (selectMeal)="addMeal($event)">
+
+</app-meal-selection>
+
+
+<app-insurance-selection
+
+  *ngIf="showInsurance"
+
+  (closeSidebar)="showInsurance=false"
+
+  (selectInsurance)="addInsurance($event)">
+
+</app-insurance-selection>

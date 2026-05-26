@@ -1,0 +1,153 @@
+.reports-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* HEADER */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  p {
+    color: #64748b;
+    margin-top: 4px;
+  }
+
+  .filter {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+  }
+}
+
+/* KPI */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: white;
+  padding: 18px;
+  border-radius: 14px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+
+  p { color: #64748b; font-size: 14px; }
+  h2 { margin: 6px 0; }
+
+  &.revenue { border-left: 5px solid #22c55e; }
+  &.orders { border-left: 5px solid #3b82f6; }
+  &.users { border-left: 5px solid #f59e0b; }
+  &.flights { border-left: 5px solid #8b5cf6; }
+}
+
+/* CHART GRID */
+.charts {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 18px;
+}
+
+.chart-card {
+  background: white;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+}
+
+/* ===== CHART ===== */
+
+.chart-container {
+  display: flex;
+  gap: 10px;
+  height: 260px;
+  margin-top: 20px;
+}
+
+/* Y AXIS */
+.y-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+/* CHART */
+.chart {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  border-left: 2px solid #e5e7eb;
+  border-bottom: 2px solid #e5e7eb;
+  padding: 10px;
+  position: relative;
+
+  /* GRID */
+  background: repeating-linear-gradient(
+    to top,
+    transparent,
+    transparent 40px,
+    #f1f5f9 41px
+  );
+}
+
+/* BAR */
+.bar {
+  flex: 1;
+  position: relative;
+  background: linear-gradient(to top, #22c55e, #4ade80);
+  border-radius: 6px 6px 0 0;
+  transition: 0.3s;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+/* VALUE */
+.value {
+  position: absolute;
+  top: -20px;
+  width: 100%;
+  text-align: center;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+/* LABEL */
+.label {
+  position: absolute;
+  bottom: -20px;
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* TOP LIST */
+.top-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 16px;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #f1f5f9;
+
+    strong {
+      color: #16a34a;
+    }
+  }
+}
+
+.empty {
+  color: gray;
+  text-align: center;
+}

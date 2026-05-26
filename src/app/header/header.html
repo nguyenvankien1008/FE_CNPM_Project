@@ -1,0 +1,44 @@
+<header class="main-header">
+  <div class="header-left">
+    <div class="logo" (click)="goHome()">
+      <span class="logo-icon">✈</span>
+      <span class="logo-text">FlyNow</span>
+    </div>
+  </div>
+
+  <nav class="header-center">
+    <a routerLink="/home" class="nav-link active">Vé máy bay</a>
+    <a routerLink="/booking-history" class="nav-link">Lịch Sử Đặt Vé</a>
+    <a href="#" class="nav-link" (click)="goToHotel()">Khách sạn</a>
+    <a routerLink="/checkin" class="nav-link">Checkin Online</a>
+  </nav>
+
+  <div class="header-right">
+    <a href="#" class="support-link">Hỗ trợ</a>
+
+    <ng-container *ngIf="auth.isLoggedIn$ | async; else notLoggedIn">
+      <div class="user-menu">
+        <div class="user-trigger" (click)="toggleMenu($event)">
+          <img class="avatar" [src]="auth.user?.picture || 'assets/avatar.png'" alt="Avatar" />
+          <span class="name">{{ auth.user?.name }}</span>
+        </div>
+
+        <div class="dropdown-menu" *ngIf="isOpen">
+          <a routerLink="/profile" (click)="closeMenu()"> Tài khoản</a>
+          <a *ngIf="auth.user?.role === 'ROLE_ADMIN'" routerLink="/admin" (click)="closeMenu()">
+            Quản trị</a
+          >
+          <hr />
+          <a class="logout" (click)="logout()"> Đăng xuất</a>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-template #notLoggedIn>
+      <div class="auth-buttons">
+        <button class="btn btn-outline" (click)="goToLogin()">Đăng nhập</button>
+        <button class="btn btn-primary" (click)="goToSignin()">Đăng ký</button>
+      </div>
+    </ng-template>
+  </div>
+</header>

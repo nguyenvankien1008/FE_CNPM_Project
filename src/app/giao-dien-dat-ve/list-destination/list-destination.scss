@@ -1,0 +1,125 @@
+.page-wrapper { 
+  background: #f8fafc; 
+  min-height: 100vh; 
+  padding-bottom: 40px; 
+}
+.container { 
+  max-width: 1100px; 
+  margin: 0 auto; 
+  padding: 20px; 
+}
+
+.section-title { 
+  font-size: 24px; 
+  color: #1f2937; 
+  margin: 30px 0 20px; 
+  font-weight: 700; 
+}
+
+/* HERO GALLERY */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 200px 200px;
+  gap: 16px;
+}
+.main-img { 
+  grid-row: span 2; 
+  position: relative; 
+  border-radius: 20px; 
+  overflow: hidden; 
+  img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+  }
+}
+.overlay { 
+  position: absolute; 
+  bottom: 0; 
+  padding: 30px; 
+  color: white;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  h1 { 
+    margin: 0; 
+    font-size: 32px; 
+  }
+}
+.sub-img { 
+  border-radius: 16px; 
+  overflow: hidden; 
+  img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+  } 
+}
+
+/* PLACES */
+.place-grid { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); 
+  gap: 20px; 
+}
+.place-card { 
+  background: white; 
+  border-radius: 16px; 
+  overflow: hidden; 
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  img { 
+    width: 100%; 
+    height: 120px; 
+    object-fit: cover; 
+  }
+  .place-name { 
+    padding: 12px; 
+    font-weight: 600; 
+    color: #374151; 
+  }
+}
+
+/* FLIGHT LIST */
+.flight-item-card {
+  background: white; 
+  margin-bottom: 16px; 
+  padding: 20px; 
+  border-radius: 16px;
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.04); 
+  border: 1px solid #e5e7eb;
+  transition: 0.3s;
+  &:hover { 
+    transform: translateY(-3px); 
+    border-color: #6366f1; 
+  }
+}
+.route-badge { 
+  font-weight: 700; 
+  color: #1f2937; 
+  font-size: 17px; 
+  margin-bottom: 8px; 
+}
+.flight-time { 
+  color: #6b7280; 
+  font-size: 14px; 
+}
+.price-val { 
+  font-size: 20px; 
+  font-weight: 800; 
+  color: #ef4444; 
+  margin-right: 20px; 
+}
+.btn-book { 
+  padding: 10px 20px; 
+  background: #6366f1; 
+  color: white; 
+  border: none; 
+  border-radius: 8px; 
+  font-weight: 600; 
+  cursor: pointer;
+  &:hover { 
+    background: #4f46e5; 
+  }
+}

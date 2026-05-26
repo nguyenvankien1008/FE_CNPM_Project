@@ -1,0 +1,254 @@
+<main>
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <h1>Đặt vé máy bay dễ dàng, giá tốt mỗi ngày</h1>
+        <p>So sánh giá từ hàng trăm hãng bay và đại lý. Hủy linh hoạt, hỗ trợ 24/7.</p>
+      </div>
+
+      <form class="search-card glass-panel" (ngSubmit)="searchFlights()">
+        <div class="trip-type">
+          <label class="radio-label">
+            <input
+              type="radio"
+              name="tripType"
+              [(ngModel)]="searchForm.tripType"
+              value="ONE_WAY"
+              (change)="onTripTypeChange()"
+            />
+            <span class="custom-radio"></span> Một chiều
+          </label>
+          <label class="radio-label">
+            <input
+              type="radio"
+              name="tripType"
+              [(ngModel)]="searchForm.tripType"
+              value="ROUND_TRIP"
+              (change)="onTripTypeChange()"
+            />
+            <span class="custom-radio"></span> Khứ hồi
+          </label>
+        </div>
+
+        <div class="inputs-grid">
+          <div class="input-field relative">
+            <label for="from">Điểm đi</label>
+            <input
+              id="from"
+              type="text"
+              [(ngModel)]="searchForm.from"
+              name="from"
+              (input)="searchFrom()"
+              placeholder="Nhập thành phố"
+            />
+            <div class="suggestion" *ngIf="filteredFrom.length">
+              <div class="item" *ngFor="let a of filteredFrom" (click)="selectFrom(a)">
+                {{ a.city }} ({{ a.code }})
+              </div>
+            </div>
+          </div>
+
+          <div class="swap-wrapper">
+            <button type="button" class="icon-btn" aria-label="Đổi điểm đi/đến">⇄</button>
+          </div>
+
+          <div class="input-field relative">
+            <label for="to">Điểm đến</label>
+            <input
+              id="to"
+              type="text"
+              [(ngModel)]="searchForm.to"
+              name="to"
+              (input)="searchTo()"
+              placeholder="Nhập thành phố"
+            />
+            <div class="suggestion" *ngIf="filteredTo.length">
+              <div class="item" *ngFor="let a of filteredTo" (click)="selectTo(a)">
+                {{ a.city }} ({{ a.code }})
+              </div>
+            </div>
+          </div>
+
+          <div class="input-field">
+            <label for="depart">Ngày đi</label>
+            <input id="depart" type="date" [(ngModel)]="searchForm.date" name="date" />
+          </div>
+
+          <div class="input-field" *ngIf="searchForm.tripType === 'ROUND_TRIP'">
+            <label for="return">Ngày về</label>
+            <input id="return" type="date" [(ngModel)]="searchForm.returnDate" name="returnDate" />
+          </div>
+
+          <div class="passenger-group">
+            <div class="input-field">
+              <label>Người lớn</label>
+              <input type="number" min="1" [(ngModel)]="searchForm.adultCount" name="adultCount" />
+            </div>
+            <div class="input-field">
+              <label>Trẻ em</label>
+              <input type="number" min="0" [(ngModel)]="searchForm.childCount" name="childCount" />
+            </div>
+          </div>
+
+          <div class="input-field">
+            <label for="promo">Khuyến mãi</label>
+            <input id="promo" type="text" placeholder="Nhập mã" />
+          </div>
+
+          <div class="cta align-bottom">
+            <button class="btn-primary btn-lg" type="submit">Tìm chuyến bay</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="search-results glass-panel" *ngIf="flights?.length">
+        <div class="flight-item" *ngFor="let f of flights">
+          <h3>{{ f.airline.name }} - {{ f.flightCode }}</h3>
+          <p>{{ f.fromAirport }} → {{ f.toAirport }}</p>
+          <p>{{ f.departureTime }} - {{ f.arrivalTime }}</p>
+          <p class="price-tag">Giá: {{ f.basePrice | number }} VND</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hot-deals section-padding">
+    <div class="container">
+      <h2 class="section-title">🔥 Giá siêu ưu đãi</h2>
+
+      <div class="ticket-wrapper">
+        <div class="ticket-card" *ngFor="let deal of hotDeals" (click)="selectDeal(deal)">
+          <div class="ticket-left">
+            <div class="route-city">{{ getCityName(deal.fromAirport) }}</div>
+            <div class="arrow-icon">→</div>
+            <div class="route-city">{{ getCityName(deal.toAirport) }}</div>
+          </div>
+
+          <div class="ticket-divider"></div>
+
+          <div class="ticket-right">
+            <span class="label">Chỉ từ</span>
+            <div class="price">{{ deal.basePrice | number }} <small>VND</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="destinations section-padding bg-light">
+    <div class="container">
+      <h2 class="section-title">🏝 Điểm đến hấp dẫn</h2>
+
+      <div class="destination-grid">
+        <div class="dest-card" (click)="selectDestination({ code: 'DAD' })">
+          <img
+            src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=600&q=80"
+            alt="Đà Nẵng"
+          />
+          <div class="dest-overlay">
+            <h3>Đà Nẵng</h3>
+            <p>Bãi biển đẹp, cầu Rồng nổi tiếng</p>
+          </div>
+        </div>
+
+        <div class="dest-card" (click)="selectDestination({ code: 'PQC' })">
+          <img
+            src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80"
+            alt="Phú Quốc"
+          />
+          <div class="dest-overlay">
+            <h3>Phú Quốc</h3>
+            <p>Thiên đường biển đảo Việt Nam</p>
+          </div>
+        </div>
+
+        <div class="dest-card" (click)="selectDestination({ code: 'DLI' })">
+          <img
+            src="https://images.unsplash.com/photo-1580824378537-e119885b93f7?auto=format&fit=crop&w=600&q=80"
+            alt="Đà Lạt"
+          />
+          <div class="dest-overlay">
+            <h3>Đà Lạt</h3>
+            <p>Thành phố sương mù lãng mạn</p>
+          </div>
+        </div>
+
+        <div class="dest-card" (click)="selectDestination({ code: 'CXR' })">
+          <img
+            src="https://images.unsplash.com/photo-1490077476659-095159692ab5?auto=format&fit=crop&w=600&q=80"
+            alt="Nha Trang"
+          />
+          <div class="dest-overlay">
+            <h3>Nha Trang</h3>
+            <p>Biển xanh – cát trắng</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Skybook Airlines</h3>
+        <p>
+          Kết nối mọi miền tổ quốc. Mang đến trải nghiệm bay an toàn, đẳng cấp và tiện lợi nhất cho
+          mọi hành khách.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Hỗ trợ</h4>
+        <ul>
+          <li><a href="#">Trung tâm trợ giúp</a></li>
+          <li><a href="#">Điều khoản sử dụng</a></li>
+          <li><a href="#">Chính sách bảo mật</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Đối tác uy tín của chúng tôi</h4>
+        <div class="partner-grid">
+          <a href="https://www.vietnamairlines.com" target="_blank">
+            <img src="assets/vietnam-airline-logo.webp" alt="Vietnam Airlines" />
+          </a>
+          <a href="https://www.vietjetair.com" target="_blank">
+            <img src="assets/logo-vietjet-air.png" alt="Vietjet Air" />
+          </a>
+          <a href="https://www.bambooairways.com" target="_blank">
+            <img src="assets/logo-bamboo-airways.jpg" alt="Bamboo Airways" />
+          </a>
+          <a href="https://www.pacificairlines.com/" target="_blank">
+            <img src="assets/pacific-airlines-logo.jpg" alt="Pacific Airlines" />
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Kết nối với chúng tôi</h4>
+        <div class="social-links">
+          <a
+            href="https://www.facebook.com/profile.php?id=61553337176992"
+            target="_blank"
+            class="social-icon fb"
+          >
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="https://www.instagram.com/mixivivu/" target="_blank" class="social-icon ins">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://www.tiktok.com/@mixivivu" target="_blank" class="social-icon tik">
+            <i class="fab fa-tiktok"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 SKYBOOK Airlines. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

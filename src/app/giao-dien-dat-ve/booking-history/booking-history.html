@@ -1,0 +1,274 @@
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+
+    <h2>Lịch sử đặt vé</h2>
+
+    <div class="filters">
+
+      <button
+        [class.active]="selectedFilter==='ALL'"
+        (click)="setFilter('ALL')"
+      >
+        Tất cả
+      </button>
+
+      <button
+        [class.active]="selectedFilter==='PAID'"
+        (click)="setFilter('PAID')"
+      >
+        Đã thanh toán
+      </button>
+
+      <button
+        [class.active]="selectedFilter==='PENDING'"
+        (click)="setFilter('PENDING')"
+      >
+        Chờ thanh toán
+      </button>
+
+      <button
+        [class.active]="selectedFilter==='CANCELLED'"
+        (click)="setFilter('CANCELLED')"
+      >
+        Đã huỷ
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- LIST -->
+  <div class="list">
+
+    <div
+      class="card"
+      *ngFor="let item of filteredBookings"
+    >
+
+      <div class="card-top">
+
+        <div>
+
+          <div class="route">
+            {{ getAirportName(item.fromAirport) }}
+            →
+            {{ getAirportName(item.toAirport) }}
+          </div>
+
+          <div class="date">
+            {{ item.createdAt | date:'short' }}
+          </div>
+
+        </div>
+
+        <span
+          class="status"
+          [ngClass]="item.status?.toLowerCase()"
+        >
+          {{ item.status }}
+        </span>
+
+      </div>
+
+      <div class="card-body">
+
+        <div>
+          Mã booking:
+          <b>#{{ item.bookingId }}</b>
+        </div>
+
+        <div>
+          Hành khách:
+          {{ item.contactName }}
+        </div>
+
+        <div>
+          Chuyến bay:
+          <b>{{ item.flightCode }}</b>
+        </div>
+
+        <div>
+          Ghế:
+          <b>{{ item.seatNumber || '---' }}</b>
+        </div>
+
+        <div>
+          Tổng tiền:
+          <b>{{ item.totalPrice | number }} VND</b>
+        </div>
+
+      </div>
+
+      <div class="card-actions">
+
+        <button (click)="viewDetail(item)">
+          Xem chi tiết
+        </button>
+
+        <button
+          *ngIf="item.status==='PENDING'"
+          (click)="cancelBooking(item)"
+        >
+          Huỷ vé
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- MODAL -->
+  <div
+    class="modal"
+    *ngIf="selectedBooking"
+  >
+
+    <div class="modal-content">
+
+      <!-- HEADER -->
+      <div class="modal-header">
+
+        <h3>Chi tiết vé</h3>
+
+        <span
+          class="status"
+          [ngClass]="selectedBooking.status?.toLowerCase()"
+        >
+          {{ selectedBooking.status }}
+        </span>
+
+      </div>
+
+      <!-- ROUTE -->
+      <div class="route-box">
+
+        <div class="airport">
+
+          <h2>
+            {{ getAirportName(selectedBooking.fromAirport) }}
+          </h2>
+
+          <span>Đi</span>
+
+        </div>
+
+        <div class="arrow">✈</div>
+
+        <div class="airport">
+
+          <h2>
+            {{ getAirportName(selectedBooking.toAirport) }}
+          </h2>
+
+          <span>Đến</span>
+
+        </div>
+
+      </div>
+
+      <!-- INFO -->
+      <div class="info-grid">
+
+        <div class="info-item">
+          <label>Mã booking</label>
+          <p>#{{ selectedBooking.bookingId }}</p>
+        </div>
+
+        <div class="info-item">
+          <label>Số hiệu chuyến bay</label>
+          <p>{{ selectedBooking.flightCode || '---' }}</p>
+        </div>
+
+        <div class="info-item">
+          <label>Điểm đi</label>
+          <p>
+            {{ getAirportName(selectedBooking.fromAirport) }}
+          </p>
+        </div>
+
+        <div class="info-item">
+          <label>Điểm đến</label>
+          <p>
+            {{ getAirportName(selectedBooking.toAirport) }}
+          </p>
+        </div>
+
+        <div class="info-item">
+          <label>Hành khách</label>
+          <p>{{ selectedBooking.contactName }}</p>
+        </div>
+
+        <div class="info-item">
+          <label>Số ghế</label>
+          <p>{{ selectedBooking.seatNumber || '---' }}</p>
+        </div>
+
+        <div class="info-item">
+          <label>SĐT</label>
+          <p>{{ selectedBooking.contactPhone }}</p>
+        </div>
+
+        <div class="info-item">
+          <label>Email</label>
+          <p>{{ selectedBooking.contactEmail }}</p>
+        </div>
+
+        <div class="info-item">
+          <label>Hạng ghế</label>
+          <p>{{ selectedBooking.seatClass }}</p>
+        </div>
+
+        <div class="info-item">
+          <label>Ngày đặt</label>
+          <p>
+            {{ selectedBooking.createdAt | date:'short' }}
+          </p>
+        </div>
+
+        <div
+          class="info-item"
+          *ngIf="selectedBooking.paidAt"
+        >
+          <label>Thanh toán lúc</label>
+
+          <p>
+            {{ selectedBooking.paidAt | date:'short' }}
+          </p>
+        </div>
+
+      </div>
+
+      <!-- PRICE -->
+      <div class="price-box">
+
+        Tổng tiền:
+
+        <span>
+          {{ selectedBooking.totalPrice | number }} VND
+        </span>
+
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="modal-actions">
+
+        <button (click)="selectedBooking=null">
+          Đóng
+        </button>
+
+        <button (click)="printTicket(selectedBooking)">
+          In vé
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+```

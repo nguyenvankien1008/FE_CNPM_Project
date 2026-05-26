@@ -1,0 +1,38 @@
+<div class="container">
+  <h2>{{ isEdit ? ' Cập nhật chuyến bay' : ' Thêm chuyến bay' }}</h2>
+
+  <div class="form">
+    <input [(ngModel)]="form.flightCode" placeholder="Mã chuyến bay (VN123)" />
+
+    <input [(ngModel)]="form.fromAirport" placeholder="Sân bay đi (HAN)" />
+
+    <input [(ngModel)]="form.toAirport" placeholder="Sân bay đến (SGN)" />
+
+    <label>Ngày bắt đầu</label>
+    <input type="date" [(ngModel)]="form.startDate" (change)="form.endDate = form.startDate" />
+
+    <label>Ngày kết thúc</label>
+    <input type="date" [(ngModel)]="form.endDate" />
+
+    <label>Giờ đi</label>
+    <input type="time" [(ngModel)]="form.departureTime" />
+
+    <label>Giờ đến</label>
+    <input type="time" [(ngModel)]="form.arrivalTime" />
+
+    <input type="number" [(ngModel)]="form.basePrice" placeholder="Giá vé" />
+
+    <label>Trạng thái</label>
+    <select [(ngModel)]="form.status">
+      <option value="ACTIVE">Hoạt động</option>
+      <option value="INACTIVE">Ngừng</option>
+    </select>
+
+    <button (click)="saveFlight()" [disabled]="isSubmitting">
+      <span *ngIf="isSubmitting">Đang xử lý...</span>
+      <span *ngIf="!isSubmitting">{{ isEdit ? 'Cập nhật chuyến bay' : 'Thêm chuyến bay' }}</span>
+    </button>
+
+    <p class="error" *ngIf="error">{{ error }}</p>
+  </div>
+</div>

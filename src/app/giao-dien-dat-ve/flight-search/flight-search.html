@@ -1,0 +1,823 @@
+<main class="container">
+
+  <!-- =============================================== -->
+  <!-- ================= LEFT CONTENT ================ -->
+  <!-- =============================================== -->
+
+  <section class="flight-list">
+
+    <!-- =============================================== -->
+    <!-- ================= CHUYẾN ĐI ================== -->
+    <!-- =============================================== -->
+
+    <section *ngIf="currentStep === 'DEPART'">
+
+      <h2 class="section-title">
+        ✈ Chuyến đi
+      </h2>
+
+      <div class="route-info">
+        {{ searchRequest.from }}
+        →
+        {{ searchRequest.to }}
+      </div>
+
+      <div class="date-info">
+        Ngày đi:
+        {{ searchRequest.date }}
+      </div>
+
+      <!-- LOADING -->
+
+      <div
+        class="empty-result"
+        *ngIf="loadingDepart">
+
+        Đang tải chuyến bay...
+
+      </div>
+
+      <!-- EMPTY -->
+
+      <div
+        class="empty-result"
+        *ngIf="
+          !loadingDepart &&
+          departFlights.length === 0
+        ">
+
+        Không có chuyến bay phù hợp
+
+      </div>
+
+      <!-- =============================================== -->
+      <!-- ================= FLIGHT CARD ================= -->
+      <!-- =============================================== -->
+
+      <div
+        *ngFor="let flight of departFlights"
+        class="flight-wrapper">
+
+        <!-- CARD -->
+
+        <div class="flight-card">
+
+          <!-- LEFT INFO -->
+
+          <div class="flight-main">
+
+            <div class="flight-number">
+              {{ flight.flightNumber || 'VJ123' }}
+            </div>
+
+            <div class="time-row">
+
+              <!-- DEPART -->
+
+              <div class="time-block">
+
+                <div class="time">
+                  {{
+                    flight.departureDateTime
+                    | date:'HH:mm'
+                  }}
+                </div>
+
+                <div class="airport">
+                  {{ searchRequest.from }}
+                </div>
+
+              </div>
+
+              <!-- CENTER -->
+
+              <div class="duration">
+
+                <div class="duration-line"></div>
+
+                <div class="plane-icon">
+                  ✈
+                </div>
+
+                <div class="duration-text">
+                  Bay thẳng
+                </div>
+
+              </div>
+
+              <!-- ARRIVE -->
+
+              <div class="time-block">
+
+                <div class="time">
+                  {{
+                    flight.arrivalDateTime
+                    | date:'HH:mm'
+                  }}
+                </div>
+
+                <div class="airport">
+                  {{ searchRequest.to }}
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="aircraft">
+              Airbus A321 · Direct Flight
+            </div>
+
+          </div>
+
+          <!-- BUSINESS -->
+
+          <div
+            class="fare-box business"
+            *ngIf="
+              getPrice(
+                flight,
+                'BUSINESS'
+              ) as businessPrice
+            "
+            [class.active]="
+              selectedDepartFlight === flight
+              &&
+              selectedDepartPrice?.seatClass === 'BUSINESS'
+            "
+            (click)="
+              selectFlight(
+                flight,
+                businessPrice,
+                'DEPART'
+              )
+            ">
+
+            <div class="fare-title">
+              BUSINESS
+            </div>
+
+            <div class="fare-price">
+              {{
+                businessPrice.price
+                | number
+              }}
+            </div>
+
+            <div class="fare-vnd">
+              VND
+            </div>
+
+          </div>
+
+          <!-- ECONOMY -->
+
+          <div
+            class="fare-box economy"
+            *ngIf="
+              getPrice(
+                flight,
+                'ECONOMY'
+              ) as economyPrice
+            "
+            [class.active]="
+              selectedDepartFlight === flight
+              &&
+              selectedDepartPrice?.seatClass === 'ECONOMY'
+            "
+            (click)="
+              selectFlight(
+                flight,
+                economyPrice,
+                'DEPART'
+              )
+            ">
+
+            <div class="fare-title">
+              ECONOMY
+            </div>
+
+            <div class="fare-price">
+              {{
+                economyPrice.price
+                | number
+              }}
+            </div>
+
+            <div class="fare-vnd">
+              VND
+            </div>
+
+          </div>
+
+          <!-- FIRST -->
+
+          <div
+            class="fare-box first"
+            *ngIf="
+              getPrice(
+                flight,
+                'FIRST'
+              ) as firstPrice
+            "
+            [class.active]="
+              selectedDepartFlight === flight
+              &&
+              selectedDepartPrice?.seatClass === 'FIRST'
+            "
+            (click)="
+              selectFlight(
+                flight,
+                firstPrice,
+                'DEPART'
+              )
+            ">
+
+            <div class="fare-title">
+              FIRST
+            </div>
+
+            <div class="fare-price">
+              {{
+                firstPrice.price
+                | number
+              }}
+            </div>
+
+            <div class="fare-vnd">
+              VND
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- =============================================== -->
+        <!-- ================= DETAIL PANEL ================ -->
+        <!-- =============================================== -->
+
+        <div
+          class="detail-panel"
+          *ngIf="selectedDepartFlight === flight">
+
+          <!-- ROUTE -->
+
+          <div class="detail-route">
+
+            <!-- FROM -->
+
+            <div class="detail-airport">
+
+              <div class="airport-code">
+                {{ searchRequest.from }}
+              </div>
+
+              <div class="airport-time">
+                {{
+                  flight.departureDateTime
+                  | date:'HH:mm, dd/MM/yyyy'
+                }}
+              </div>
+
+            </div>
+
+            <!-- CENTER -->
+
+            <div class="detail-center">
+
+              <div class="detail-duration-line"></div>
+
+              <div class="detail-plane">
+                ✈
+              </div>
+
+              <div class="detail-flight-type">
+                Direct
+              </div>
+
+            </div>
+
+            <!-- TO -->
+
+            <div class="detail-airport">
+
+              <div class="airport-code">
+                {{ searchRequest.to }}
+              </div>
+
+              <div class="airport-time">
+                {{
+                  flight.arrivalDateTime
+                  | date:'HH:mm, dd/MM/yyyy'
+                }}
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- BENEFITS -->
+
+          <div class="benefit-title">
+
+            Bao gồm:
+
+          </div>
+
+          <ul class="benefit-list">
+
+            <li>
+              ✅ 7kg hành lý xách tay
+            </li>
+
+            <li>
+              ✅ 20kg hành lý ký gửi
+            </li>
+
+            <li>
+              ✅ Suất ăn miễn phí
+            </li>
+
+            <li>
+              ✅ Chọn chỗ ngồi
+            </li>
+
+            <li>
+              ✅ Đổi ngày bay linh hoạt
+            </li>
+
+            <li>
+              ✅ Ưu tiên check-in
+            </li>
+
+          </ul>
+
+          <!-- SELECTED -->
+
+          <div class="selected-text">
+
+            ✅ Đã chọn
+            {{
+              selectedDepartPrice?.seatClass
+            }}
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =============================================== -->
+    <!-- ================= CHUYẾN VỀ ================== -->
+    <!-- =============================================== -->
+
+    <section
+      *ngIf="
+        searchRequest.tripType === 'ROUND_TRIP'
+        &&
+        currentStep === 'RETURN'
+      ">
+
+      <h2 class="section-title">
+        🔁 Chuyến về
+      </h2>
+
+      <div class="route-info">
+        {{ searchRequest.to }}
+        →
+        {{ searchRequest.from }}
+      </div>
+
+      <div class="date-info">
+        Ngày về:
+        {{ searchRequest.returnDate }}
+      </div>
+
+      <!-- LOADING -->
+
+      <div
+        class="empty-result"
+        *ngIf="loadingReturn">
+
+        Đang tải chuyến bay...
+
+      </div>
+
+      <!-- EMPTY -->
+
+      <div
+        class="empty-result"
+        *ngIf="
+          !loadingReturn &&
+          returnFlights.length === 0
+        ">
+
+        Không có chuyến bay phù hợp
+
+      </div>
+
+      <!-- RETURN CARD -->
+
+      <div
+        *ngFor="let flight of returnFlights"
+        class="flight-wrapper">
+
+        <!-- CARD -->
+
+        <div class="flight-card">
+
+          <!-- LEFT -->
+
+          <div class="flight-main">
+
+            <div class="flight-number">
+              {{ flight.flightNumber || 'VJ456' }}
+            </div>
+
+            <div class="time-row">
+
+              <div class="time-block">
+
+                <div class="time">
+                  {{
+                    flight.departureDateTime
+                    | date:'HH:mm'
+                  }}
+                </div>
+
+                <div class="airport">
+                  {{ searchRequest.to }}
+                </div>
+
+              </div>
+
+              <div class="duration">
+
+                <div class="duration-line"></div>
+
+                <div class="plane-icon">
+                  ✈
+                </div>
+
+                <div class="duration-text">
+                  Bay thẳng
+                </div>
+
+              </div>
+
+              <div class="time-block">
+
+                <div class="time">
+                  {{
+                    flight.arrivalDateTime
+                    | date:'HH:mm'
+                  }}
+                </div>
+
+                <div class="airport">
+                  {{ searchRequest.from }}
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- BUSINESS -->
+
+          <div
+            class="fare-box business"
+            *ngIf="
+              getPrice(
+                flight,
+                'BUSINESS'
+              ) as businessPrice
+            "
+            [class.active]="
+              selectedReturnFlight === flight
+              &&
+              selectedReturnPrice?.seatClass === 'BUSINESS'
+            "
+            (click)="
+              selectFlight(
+                flight,
+                businessPrice,
+                'RETURN'
+              )
+            ">
+
+            <div class="fare-title">
+              BUSINESS
+            </div>
+
+            <div class="fare-price">
+              {{
+                businessPrice.price
+                | number
+              }}
+            </div>
+
+            <div class="fare-vnd">
+              VND
+            </div>
+
+          </div>
+
+          <!-- ECONOMY -->
+
+          <div
+            class="fare-box economy"
+            *ngIf="
+              getPrice(
+                flight,
+                'ECONOMY'
+              ) as economyPrice
+            "
+            [class.active]="
+              selectedReturnFlight === flight
+              &&
+              selectedReturnPrice?.seatClass === 'ECONOMY'
+            "
+            (click)="
+              selectFlight(
+                flight,
+                economyPrice,
+                'RETURN'
+              )
+            ">
+
+            <div class="fare-title">
+              ECONOMY
+            </div>
+
+            <div class="fare-price">
+              {{
+                economyPrice.price
+                | number
+              }}
+            </div>
+
+            <div class="fare-vnd">
+              VND
+            </div>
+
+          </div>
+
+          <!-- FIRST -->
+
+          <div
+            class="fare-box first"
+            *ngIf="
+              getPrice(
+                flight,
+                'FIRST'
+              ) as firstPrice
+            "
+            [class.active]="
+              selectedReturnFlight === flight
+              &&
+              selectedReturnPrice?.seatClass === 'FIRST'
+            "
+            (click)="
+              selectFlight(
+                flight,
+                firstPrice,
+                'RETURN'
+              )
+            ">
+
+            <div class="fare-title">
+              FIRST
+            </div>
+
+            <div class="fare-price">
+              {{
+                firstPrice.price
+                | number
+              }}
+            </div>
+
+            <div class="fare-vnd">
+              VND
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- DETAIL -->
+
+        <div
+          class="detail-panel"
+          *ngIf="selectedReturnFlight === flight">
+
+          <div class="benefit-title">
+
+            Bao gồm:
+
+          </div>
+
+          <ul class="benefit-list">
+
+            <li>✅ 7kg hành lý xách tay</li>
+
+            <li>✅ 20kg hành lý ký gửi</li>
+
+            <li>✅ Suất ăn miễn phí</li>
+
+            <li>✅ Chọn ghế miễn phí</li>
+
+            <li>✅ Đổi ngày bay linh hoạt</li>
+
+            <li>✅ Ưu tiên check-in</li>
+
+          </ul>
+
+          <div class="selected-text">
+
+            ✅ Đã chọn
+            {{
+              selectedReturnPrice?.seatClass
+            }}
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </section>
+
+  <!-- =============================================== -->
+  <!-- ================= BOOKING INFO ================ -->
+  <!-- =============================================== -->
+
+  <aside class="booking-info">
+
+    <h3>THÔNG TIN ĐẶT CHỖ</h3>
+
+    <!-- ĐI -->
+
+    <div class="box">
+
+      <strong>Chuyến đi</strong>
+
+      <p>
+
+        {{ searchRequest.from }}
+        →
+        {{ searchRequest.to }}
+
+      </p>
+
+      <small>
+
+        {{
+          selectedDepartPrice?.seatClass
+          || 'Chưa chọn'
+        }}
+
+      </small>
+
+    </div>
+
+    <!-- VỀ -->
+
+    <div
+      class="box"
+      *ngIf="
+        searchRequest.tripType === 'ROUND_TRIP'
+      ">
+
+      <strong>Chuyến về</strong>
+
+      <p>
+
+        {{ searchRequest.to }}
+        →
+        {{ searchRequest.from }}
+
+      </p>
+
+      <small>
+
+        {{
+          selectedReturnPrice?.seatClass
+          || 'Chưa chọn'
+        }}
+
+      </small>
+
+    </div>
+
+    <!-- TOTAL -->
+
+    <div class="total">
+
+      Tổng tiền
+
+      <span>
+
+        {{ totalPrice | number }} VND
+
+      </span>
+
+    </div>
+
+  </aside>
+
+</main>
+
+<!-- =============================================== -->
+<!-- ================= BOTTOM BAR ================= -->
+<!-- =============================================== -->
+
+<!-- ONE WAY -->
+
+<div
+  class="bottom-bar"
+  *ngIf="
+    searchRequest.tripType === 'ONE_WAY'
+    &&
+    selectedDepartFlight
+  ">
+
+  <div class="bottom-total">
+
+    Tổng tiền:
+    {{ totalPrice | number }} VND
+
+  </div>
+
+  <button
+    class="continue-btn"
+    (click)="goToPassengerInfo()">
+
+    Tiếp tục
+
+  </button>
+
+</div>
+
+<!-- ROUND STEP 1 -->
+
+<div
+  class="bottom-bar"
+  *ngIf="
+    searchRequest.tripType === 'ROUND_TRIP'
+    &&
+    currentStep === 'DEPART'
+    &&
+    selectedDepartFlight
+  ">
+
+  <div class="bottom-total">
+
+    Tổng tiền:
+    {{ totalPrice | number }} VND
+
+  </div>
+
+  <button
+    class="continue-btn"
+    (click)="goToReturnStep()">
+
+    Tiếp tục chọn chuyến về
+
+  </button>
+
+</div>
+
+<!-- ROUND STEP 2 -->
+
+<div
+  class="bottom-bar"
+  *ngIf="
+    searchRequest.tripType === 'ROUND_TRIP'
+    &&
+    currentStep === 'RETURN'
+    &&
+    selectedReturnFlight
+  ">
+
+  <div class="bottom-total">
+
+    Tổng tiền:
+    {{ totalPrice | number }} VND
+
+  </div>
+
+  <button
+    class="continue-btn"
+    (click)="goToPassengerInfo()">
+
+    Tiếp tục
+
+  </button>
+
+</div>

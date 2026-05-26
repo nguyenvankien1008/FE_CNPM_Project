@@ -1,0 +1,111 @@
+<div class="admin-layout">
+  <aside class="sidebar">
+    <div class="logo">✈ FlyNow Admin</div>
+
+    <nav>
+      <nav>
+        <!-- DASHBOARD -->
+        <a
+          routerLink="/admin/dashboard"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          Dashboard
+        </a>
+
+        <!-- FLIGHTS -->
+        <a
+          routerLink="/admin/flights"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          Quản lý chuyến bay
+        </a>
+
+        <!-- USERS -->
+        <a
+          routerLink="/admin/users"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          Quản lý người dùng
+        </a>
+
+        <!-- SERVICE MENU -->
+        <div class="menu-item">
+          <div
+            class="menu-parent"
+            [class.active]="isServiceOpen"
+            (click)="toggleServiceMenu($event)"
+          >
+            <span>Quản lý dịch vụ bổ sung</span>
+
+            <span class="arrow" [class.rotate]="isServiceOpen"> ▼ </span>
+          </div>
+
+          <ul class="submenu" [class.open]="isServiceOpen">
+            <li>
+              <a routerLink="/admin/flights/add/meal" routerLinkActive="active"> Meal </a>
+            </li>
+
+            <li>
+              <a routerLink="/admin/flights/add/luggage" routerLinkActive="active"> Luggage </a>
+            </li>
+
+            <!-- <li>
+        <a
+          routerLink="/admin/flights/add/seat"
+          routerLinkActive="active"
+        >
+          Seat
+        </a>
+      </li> -->
+
+            <li>
+              <a routerLink="/admin/flights/add/insurance" routerLinkActive="active"> Insurance </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- ORDERS -->
+        <a
+          routerLink="/admin/orders"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          Đơn đặt vé
+        </a>
+
+        <!-- REPORTS -->
+        <a
+          routerLink="/admin/reports"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          Thống kê
+        </a>
+
+        <!-- SETTINGS -->
+        <a
+          routerLink="/admin/settings"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          Cài đặt
+        </a>
+      </nav>
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <div class="main">
+    <header class="topbar">
+      <input class="search" placeholder="Tìm kiếm..." />
+      <div class="profile"></div>
+    </header>
+
+    <section class="content">
+      <router-outlet></router-outlet>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,40 @@
+<div class="baggage-sidebar open">
+  <div class="header">
+    <h3>Chọn hành lý</h3>
+    <button (click)="close()">✕</button>
+  </div>
+
+ <div class="baggage-list">
+
+ <div
+  class="baggage-card"
+  *ngFor="let b of baggages"
+  (click)="choose(b)"
+  [class.active]="selected?.id === b.id"
+>
+
+  <div class="baggage-info">
+    <h4>{{b.name}}</h4>
+    <p>{{b.weight}} kg</p>
+  </div>
+
+  <div class="price">
+    {{b.price | number}} VND
+  </div>
+
+  <div class="selected-tag" *ngIf="selected?.id === b.id">
+    ✓ Đã chọn
+  </div>
+
+</div>
+</div>
+
+  <div class="footer">
+
+   <button class="confirm"
+            (click)="confirm()">
+      Xác nhận
+    </button>
+
+  </div>
+</div>

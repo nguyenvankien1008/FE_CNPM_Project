@@ -1,0 +1,35 @@
+<div class="service-container">
+
+  <!-- HEADER -->
+  <div class="service-header">
+    <h2>Quản lý dịch vụ bổ sung</h2>
+    <p>Quản lý các dịch vụ như suất ăn, hành lý, ghế và bảo hiểm</p>
+  </div>
+
+  <!-- SERVICE TYPE -->
+  <div class="service-tabs">
+
+    <a routerLink="/admin/flights/add/meal" routerLinkActive="active">
+      🍱 Suất ăn
+    </a>
+
+    <a routerLink="/admin/flights/add/luggage" routerLinkActive="active">
+      🧳 Hành lý
+    </a>
+
+    <!-- <a routerLink="/admin/flights/add/seat" routerLinkActive="active">
+      💺 Ghế
+    </a> -->
+
+    <a routerLink="/admin/flights/add/insurance" routerLinkActive="active">
+      🛡 Bảo hiểm
+    </a>
+
+  </div>
+
+  <!-- CONTENT -->
+  <div class="service-content">
+    <router-outlet></router-outlet>
+  </div>
+
+</div>

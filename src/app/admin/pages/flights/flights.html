@@ -1,0 +1,86 @@
+<div class="flights-page">
+  <div class="page-header">
+    <div>
+      <h2>✈ Quản lý chuyến bay</h2>
+      <p>Quản lý danh sách chuyến bay, giá vé và trạng thái hoạt động.</p>
+    </div>
+    <button class="btn primary" routerLink="/admin/flights/add">Thêm chuyến bay</button>
+  </div>
+
+  <div class="toolbar">
+    <input
+      type="text"
+      placeholder="Tìm theo mã, hãng, điểm đi..."
+      [(ngModel)]="keyword"
+      (ngModelChange)="onKeywordChange($event)"
+    />
+    <button class="btn" (click)="searchFlights()">Tìm kiếm</button>
+
+    <select [(ngModel)]="status" (ngModelChange)="onStatusChange($event)">
+      <option value="">Tất cả trạng thái</option>
+      <option value="ACTIVE">Đang bán</option>
+      <option value="INACTIVE">Tạm dừng</option>
+    </select>
+
+    <select [(ngModel)]="direction" (ngModelChange)="onDirectionChange($event)">
+      <option value="asc">Giá tăng dần</option>
+      <option value="desc">Giá giảm dần</option>
+    </select>
+  </div>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Mã</th>
+          <th>Hãng</th>
+          <th>Đi</th>
+          <th>Đến</th>
+          <th>Ngày bay</th>
+          <th>Giá</th>
+          <th>Trạng thái</th>
+          <th width="250">Hành động</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let f of flights">
+          <td>{{ f.flightCode }}</td>
+          <td>{{ f.airline?.name }}</td>
+          <td>{{ f.fromAirport }}</td>
+          <td>{{ f.toAirport }}</td>
+          <td>{{ f.startDate | date: 'dd/MM/yyyy' }}</td>
+          <td>{{ f.basePrice | number }}đ</td>
+          <td>
+            <span class="status" [ngClass]="f.status === 'ACTIVE' ? 'active' : 'paused'">
+              {{ f.status === 'ACTIVE' ? 'Đang bán' : 'Tạm dừng' }}
+            </span>
+          </td>
+          <td class="actions">
+            <button
+              class="btn small info"
+              [routerLink]="['/admin/flights/edit', f.scheduleId || f.id]"
+            >
+              Sửa
+            </button>
+
+            <button class="btn small warning" (click)="toggleStatus(f)">
+              {{ f.status === 'ACTIVE' ? 'Tạm dừng' : 'Mở bán' }}
+            </button>
+
+            <button class="btn small" (click)="viewSeats(f)">Ghế</button>
+
+            <button class="btn small danger" (click)="deleteFlight(f)">Xóa</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- <app-seat
+    *ngIf="selectedScheduleId"
+    [scheduleId]="selectedScheduleId"
+    [flight]="selectedFlight"
+    (close)="selectedScheduleId = null">
+  </app-seat> -->
+</div>

@@ -1,0 +1,444 @@
+<div class="container">
+
+  <h1>Online Check-in</h1>
+  <p class="subtitle">
+    Quản lý check-in và boarding pass chuyến bay
+  </p>
+
+  <!-- SEARCH -->
+  <div class="search-box">
+
+    <input
+      type="text"
+      placeholder="Nhập mã booking / order code"
+      [(ngModel)]="bookingCode"
+      (keyup.enter)="searchBooking()"
+    />
+
+    <button (click)="searchBooking()">
+      Tìm kiếm
+    </button>
+
+  </div>
+
+  <!-- LOADING -->
+  <div *ngIf="loading" class="loading">
+    Đang tải dữ liệu...
+  </div>
+
+  <!-- MAIN -->
+  <div *ngIf="booking" class="booking-layout">
+
+    <!-- LEFT -->
+    <div>
+
+      <!-- FLIGHT INFO -->
+      <div class="card">
+
+        <div class="flight-top">
+
+          <div>
+
+            <h3>
+              {{ booking.flightCode || ('FLIGHT-' + booking.flightId) }}
+            </h3>
+
+            <div class="flight-date">
+              Boarding Management
+            </div>
+
+          </div>
+
+          <div
+            class="main-status"
+            [class.checked]="booking.status === 'CHECKED_IN'"
+          >
+            {{ booking.status }}
+          </div>
+
+        </div>
+
+        <!-- ROUTE -->
+        <div class="route">
+
+          <div class="airport">
+            <h2>{{ booking.fromAirport }}</h2>
+            <span>Departure</span>
+          </div>
+
+          <div class="plane-line">
+            <div class="line"></div>
+            <div class="plane">✈</div>
+            <div class="line"></div>
+          </div>
+
+          <div class="airport">
+            <h2>{{ booking.toAirport }}</h2>
+            <span>Arrival</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- PASSENGERS -->
+      <div class="card">
+
+        <div class="section-title">
+
+          <h3>Danh sách hành khách</h3>
+
+          <span class="count">
+            {{ passengerList.length }} người
+          </span>
+
+        </div>
+
+        <!-- EMPTY -->
+        <div
+          *ngIf="passengerList.length === 0"
+          class="empty"
+        >
+          Chưa có hành khách
+        </div>
+
+        <!-- LIST -->
+        <div
+          class="passenger-item"
+          *ngFor="let p of passengerList"
+        >
+
+          <!-- LEFT -->
+          <div class="passenger-left">
+
+            <div class="avatar">
+              {{ p.contactName?.charAt(0) || 'P' }}
+            </div>
+
+            <div>
+
+              <h4>{{ p.contactName }}</h4>
+
+              <p>{{ p.contactEmail }}</p>
+
+              <div class="seat-row">
+
+                Seat:
+                <b>{{ p.seatNumber }}</b>
+
+                |
+
+                Class:
+                <b>{{ p.seatClass }}</b>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- STATUS -->
+          <span
+            class="badge"
+            [class.checked]="p.status === 'CHECKED_IN'"
+            [class.pending]="p.status !== 'CHECKED_IN'"
+          >
+
+            {{
+              p.status === 'CHECKED_IN'
+                ? 'CHECKED-IN'
+                : 'NOT CHECKED'
+            }}
+
+          </span>
+
+          <!-- ACTION -->
+          <div>
+
+            <button
+              *ngIf="p.status !== 'CHECKED_IN'"
+              class="btn-checkin"
+              (click)="checkIn(p)"
+            >
+              Check-in
+            </button>
+
+            <button
+              *ngIf="p.status === 'CHECKED_IN'"
+              class="btn-pass"
+              (click)="openBoardingPass(p)"
+            >
+              Boarding Pass
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div>
+
+      <!-- EMPTY BOARDING -->
+      <div *ngIf="!checkInResult" class="card">
+
+        <h3>Boarding Pass</h3>
+
+        <p>
+          Chọn hành khách để xem thông tin
+        </p>
+
+      </div>
+
+      <!-- BOARDING PASS -->
+      <div *ngIf="checkInResult" class="boarding-pass">
+
+        <!-- HEADER -->
+        <div class="bp-header">
+
+          <div>
+
+            <h2>BOARDING PASS</h2>
+
+            <p>Electronic Ticket</p>
+
+          </div>
+
+          <div
+            class="bp-status"
+            [class.checked]="checkInResult.status === 'CHECKED_IN'"
+          >
+            {{ checkInResult.status }}
+          </div>
+
+        </div>
+
+        <!-- AIRLINE -->
+        <div class="bp-airline">
+          ✈ {{ checkInResult.airline }}
+        </div>
+
+        <!-- PASSENGER -->
+        <div class="bp-passenger">
+
+          <div>
+
+            <div class="label">
+              Passenger
+            </div>
+
+            <h3>
+              {{ checkInResult.contactName }}
+            </h3>
+
+          </div>
+
+          <div>
+
+            <div class="label">
+              Flight
+            </div>
+
+            <h3>
+              {{
+                checkInResult.flightCode
+                || ('FLIGHT-' + checkInResult.flightId)
+              }}
+            </h3>
+
+          </div>
+
+        </div>
+
+        <!-- CONTACT -->
+        <div class="bp-contact">
+
+          <div>
+
+            <div class="label">
+              Email
+            </div>
+
+            <p>
+              {{ checkInResult.contactEmail }}
+            </p>
+
+          </div>
+
+          <div>
+
+            <div class="label">
+              Phone
+            </div>
+
+            <p>
+              {{ checkInResult.contactPhone }}
+            </p>
+
+          </div>
+
+        </div>
+
+        <!-- ROUTE -->
+        <div class="bp-route">
+
+          <!-- FROM -->
+          <div>
+
+            <div class="label">
+              From
+            </div>
+
+            <h3>
+              {{ checkInResult.fromAirport }}
+            </h3>
+
+            <p>
+              {{ checkInResult.departureTime }}
+            </p>
+
+          </div>
+
+          <!-- PLANE -->
+          <div class="plane-icon">
+            ✈
+          </div>
+
+          <!-- TO -->
+          <div>
+
+            <div class="label">
+              To
+            </div>
+
+            <h3>
+              {{ checkInResult.toAirport }}
+            </h3>
+
+            <p>
+              {{ checkInResult.arrivalTime }}
+            </p>
+
+          </div>
+
+        </div>
+
+        <!-- GRID -->
+        <div class="bp-grid">
+
+          <div class="bp-item">
+
+            <div class="label">
+              Seat
+            </div>
+
+            <h3>
+              {{ checkInResult.seatNumber }}
+            </h3>
+
+          </div>
+
+          <div class="bp-item">
+
+            <div class="label">
+              Class
+            </div>
+
+            <h3>
+              {{ checkInResult.seatClass }}
+            </h3>
+
+          </div>
+
+          <div class="bp-item">
+
+            <div class="label">
+              Boarding Code
+            </div>
+
+            <h3>
+              {{ checkInResult.boardingCode }}
+            </h3>
+
+          </div>
+
+          <div class="bp-item">
+
+            <div class="label">
+              Check-in Time
+            </div>
+
+            <h3>
+              {{ checkInResult.checkInTime | date:'short' }}
+            </h3>
+
+          </div>
+
+          <div class="bp-item">
+
+            <div class="label">
+              Payment
+            </div>
+
+            <h3>
+              {{ checkInResult.paymentStatus }}
+            </h3>
+
+          </div>
+
+          <div class="bp-item">
+
+            <div class="label">
+              Total Price
+            </div>
+
+            <h3>
+              {{ checkInResult.totalPrice | number }} VNĐ
+            </h3>
+
+          </div>
+
+        </div>
+
+        <!-- QR -->
+        <div class="qr-section">
+
+          <img
+            [src]="'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + checkInResult.boardingCode"
+          />
+
+          <p>
+            {{ checkInResult.boardingCode }}
+          </p>
+
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="bp-actions">
+
+          <button
+            class="download-btn"
+            (click)="downloadBoardingPass()"
+          >
+            Download
+          </button>
+
+          <button
+            class="email-btn"
+            (click)="sendEmail()"
+          >
+            Email
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

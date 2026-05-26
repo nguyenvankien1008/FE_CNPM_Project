@@ -1,0 +1,117 @@
+<div class="service-page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h2>Quản lý bảo hiểm</h2>
+
+    <button class="add-btn" (click)="openAdd()">
+      + Thêm bảo hiểm
+    </button>
+  </div>
+
+  <!-- FORM -->
+  <div class="add-form" *ngIf="showAddForm">
+
+    <h3 *ngIf="!insurance.id">Thêm bảo hiểm</h3>
+    <h3 *ngIf="insurance.id">Sửa bảo hiểm</h3>
+
+    <div class="form-group">
+      <label>Tên gói</label>
+      <input type="text" [(ngModel)]="insurance.name"/>
+    </div>
+
+    <div class="form-group">
+      <label>Mô tả</label>
+      <input type="text" [(ngModel)]="insurance.description"/>
+    </div>
+
+    <div class="form-group">
+      <label>Giá</label>
+      <input type="number" [(ngModel)]="insurance.price"/>
+    </div>
+
+    <div class="form-group">
+      <label>Trạng thái</label>
+      <select [(ngModel)]="insurance.isActive">
+        <option [value]="1">Active</option>
+        <option [value]="0">Inactive</option>
+      </select>
+    </div>
+
+    <div class="form-actions">
+
+      <button class="save-btn" (click)="save()">
+        {{ insurance.id ? 'Cập nhật' : 'Lưu' }}
+      </button>
+
+      <button class="cancel-btn" (click)="cancel()">
+        Hủy
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- TABLE -->
+  <table>
+
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Tên gói</th>
+        <th>Mô tả</th>
+        <th>Giá</th>
+        <th>Trạng thái</th>
+        <th width="200">Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let s of services">
+
+        <td>{{s.id}}</td>
+
+        <td>{{s.name}}</td>
+
+        <td>{{s.description}}</td>
+
+        <td>{{s.price | number}} VND</td>
+
+        <td>
+          <span *ngIf="s.isActive==1" class="active">Active</span>
+          <span *ngIf="s.isActive==0" class="inactive">Inactive</span>
+        </td>
+
+        <td class="actions">
+
+          <button class="edit"
+            (click)="edit(s)">
+            Sửa
+          </button>
+
+          <button class="toggle"
+            (click)="toggle(s.id)">
+            {{s.isActive==1 ? 'Deactivate' : 'Activate'}}
+          </button>
+
+          <button class="delete"
+            (click)="delete(s.id)">
+            Xóa
+          </button>
+
+        </td>
+
+      </tr>
+
+      <tr *ngIf="services.length==0">
+        <td colspan="6" class="empty">
+          Chưa có gói bảo hiểm nào
+        </td>
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>

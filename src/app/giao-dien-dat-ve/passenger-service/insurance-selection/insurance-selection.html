@@ -1,0 +1,39 @@
+<div class="insurance-sidebar open">
+
+  <div class="header">
+    <h3>Chọn bảo hiểm</h3>
+    <button (click)="close()">✕</button>
+  </div>
+
+  <div class="insurance-list">
+
+    <div
+      class="insurance-card"
+      *ngFor="let i of insurances"
+      (click)="choose(i)"
+      [class.active]="selected?.id === i.id"
+    >
+
+      <h4>{{i.name}}</h4>
+
+      <p>{{i.description}}</p>
+
+      <div class="price">
+        {{i.price | number}} VND
+      </div>
+
+      <div class="selected-tag" *ngIf="selected?.id === i.id">
+        ✓ Đã chọn
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <button class="confirm" (click)="confirm()">
+      Xác nhận
+    </button>
+  </div>
+
+</div>

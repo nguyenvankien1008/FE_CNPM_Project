@@ -1,0 +1,211 @@
+.payment-page {
+  background: #f5f7fa;
+  min-height: 100vh;
+  padding: 24px;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ===== LAYOUT 2 CỘT ===== */
+.payment-wrapper {
+  display: grid;
+  grid-template-columns: 2fr 1fr; // bill lớn, QR nhỏ
+  gap: 20px;
+  align-items: start;
+}
+
+/* ===== BILL ===== */
+.bill-container {
+  width: 100%;
+}
+
+/* ===== QR BÊN PHẢI ===== */
+.qr-container {
+  position: sticky;
+  top: 20px;
+  align-self: start;
+}
+/* ===== TITLE ===== */
+.title {
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #222;
+  position: relative;
+}
+
+/* line đỏ nhỏ dưới title */
+.title::after {
+  content: '';
+  width: 60px;
+  height: 3px;
+  background: #e53935;
+  display: block;
+  margin: 8px auto 0;
+  border-radius: 2px;
+}
+
+/* ===== SECTION ===== */
+.section {
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  border: 1px solid #eee;
+}
+
+/* viền trái đỏ (highlight nhẹ) */
+.section {
+  border-left: 4px solid #e53935;
+}
+
+.section h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+/* ===== ROW ===== */
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  padding: 5px 0;
+}
+
+.row span:first-child {
+  color: #666;
+}
+
+.row span:last-child {
+  font-weight: 500;
+  color: #111;
+}
+
+/* ===== SERVICE ===== */
+.service-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+}
+
+/* ===== DIVIDER ===== */
+hr {
+  border: none;
+  border-top: 1px dashed #ddd;
+  margin: 16px 0;
+}
+
+/* ===== HOLD ===== */
+.hold-banner {
+  background: #fff;
+  color: #e53935;
+  border: 1px dashed #e53935;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 14px;
+  margin: 12px 0;
+  font-weight: 500;
+}
+
+/* ===== TOTAL ===== */
+.total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.total span:last-child {
+  color: #e53935; // chỉ số tiền đỏ
+}
+
+/* ===== BUTTON ===== */
+.pay-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff5252, #d32f2f);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  margin-top: 12px;
+}
+
+.pay-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(229, 57, 53, 0.3);
+}
+
+.pay-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ===== SUCCESS BUTTON ===== */
+.pay-btn.success {
+  background: linear-gradient(135deg, #43a047, #2e7d32);
+}
+
+/* ===== QR ===== */
+.qr-container {
+  margin-top: 20px;
+  text-align: center;
+  background: #fff;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+}
+
+.qr-container img {
+  margin: 10px 0;
+  border-radius: 10px;
+  border: 1px solid #eee;
+}
+
+/* ===== INFO ===== */
+.payment-info {
+  margin-top: 10px;
+}
+
+.payment-info .order {
+  font-weight: 600;
+  color: #e53935;
+}
+
+.payment-info .hint {
+  font-size: 13px;
+  color: #888;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .total {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+.passenger-card {
+  background: #f9f9f9;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.passenger-title {
+  font-weight: bold;
+  color: #d60000;
+  margin-bottom: 6px;
+}

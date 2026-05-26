@@ -1,0 +1,162 @@
+<div class="dashboard">
+  <div class="page-header">
+    <div>
+      <h1>Dashboard</h1>
+      <p>Tổng quan hệ thống đặt vé máy bay</p>
+    </div>
+    <button class="primary">+ Tạo báo cáo</button>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <div class="loader"></div>
+    <span>Đang tải dữ liệu...</span>
+  </div>
+
+  <ng-container *ngIf="!loading">
+    <div class="kpi-grid">
+      <div class="card">
+        <div class="label">✈ Tổng chuyến bay</div>
+        <h2>{{ dashboard.totalFlights }}</h2>
+        <div class="trend up">Hệ thống đang hoạt động ổn định</div>
+      </div>
+
+      <div class="card">
+        <div class="label">👤 Người dùng</div>
+        <h2>{{ dashboard.totalUsers }}</h2>
+        <div class="trend">Tổng số tài khoản đăng ký</div>
+      </div>
+
+      <div class="card">
+        <div class="label">🧾 Đơn hôm nay</div>
+        <h2>{{ dashboard.todayOrders }}</h2>
+        <div class="trend">Đơn đặt vé trong ngày</div>
+      </div>
+
+      <div class="card highlight">
+        <div class="label">💰 Doanh thu hôm nay</div>
+        <h2>{{ formatPrice(dashboard.todayRevenue) }}</h2>
+        <div class="trend" *ngIf="dashboard.todayRevenue > 0">Cập nhật theo thời gian thực</div>
+        <div class="trend" *ngIf="dashboard.todayRevenue <= 0">Chưa có doanh thu hôm nay</div>
+      </div>
+    </div>
+
+    <div class="charts">
+      <div class="chart-card">
+        <h3>📈 Doanh thu 7 ngày gần nhất</h3>
+
+        <div *ngIf="revenue7Days.length > 0; else noRevenue">
+          <div
+            *ngFor="let r of revenue7Days"
+            style="display: flex; align-items: center; margin-bottom: 12px"
+          >
+            <span style="width: 70px; font-size: 13px; color: #6b7280">Ngày {{ r[0] }}</span>
+            <div
+              style="
+                flex: 1;
+                height: 8px;
+                background: #f3f4f6;
+                border-radius: 4px;
+                margin: 0 12px;
+                overflow: hidden;
+              "
+            >
+              <div
+                style="height: 100%; background: #3b82f6; border-radius: 4px"
+                [style.width.%]="maxRevenue ? (r[1] / maxRevenue) * 100 : 0"
+              ></div>
+            </div>
+            <span style="font-size: 13px; font-weight: 600; width: 80px; text-align: right">
+              {{ formatPrice(r[1]) }}
+            </span>
+          </div>
+        </div>
+
+        <ng-template #noRevenue>
+          <div class="empty">Không có dữ liệu doanh thu</div>
+        </ng-template>
+      </div>
+
+      <div class="chart-card">
+        <h3>📊 Đơn đặt vé</h3>
+        <div class="empty">
+          <!-- <div style="font-size: 24px; margin-bottom: 8px"></div> -->
+          Chưa có đơn đặt vé
+        </div>
+      </div>
+    </div>
+
+    <div class="tables">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div class="table-card">
+          <h3>✈ Chuyến bay hôm nay</h3>
+          <table *ngIf="todayFlights.length > 0; else emptyFlight">
+            <thead>
+              <tr>
+                <th>Mã chuyến</th>
+                <th>Đi</th>
+                <th>Đến</th>
+                <th>Doanh thu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let f of todayFlights">
+                <td>
+                  <strong>{{ f.flightCode }}</strong>
+                </td>
+                <td>{{ f.departure }}</td>
+                <td>{{ f.arrival }}</td>
+                <td style="font-weight: 600">{{ formatPrice(f.total) }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <ng-template #emptyFlight>
+            <div class="empty">Không có chuyến bay hôm nay</div>
+          </ng-template>
+        </div>
+
+        <div class="table-card">
+          <h3>🧾 Đơn đặt vé gần đây</h3>
+          <table *ngIf="recentBookings.length > 0; else emptyBooking">
+            <thead>
+              <tr>
+                <th>Mã đơn</th>
+                <th>Khách hàng</th>
+                <th>Tuyến bay</th>
+                <th>Trạng thái</th>
+                <th>Thanh toán</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let b of recentBookings">
+                <td>#{{ b.bookingId }}</td>
+                <td>{{ b.contactName }}</td>
+                <td>{{ b.fromAirport }} → {{ b.toAirport }}</td>
+                <td>
+                  <span class="badge" [ngClass]="b.status">{{ b.status }}</span>
+                </td>
+                <td style="font-weight: 600">{{ formatPrice(b.totalPrice) }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <ng-template #emptyBooking>
+            <div class="empty">Chưa có đơn đặt vé</div>
+          </ng-template>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <h3>🕒 Hoạt động hệ thống</h3>
+
+        <ul class="activity" *ngIf="dashboard.activities?.length > 0; else emptyAct">
+          <li *ngFor="let a of dashboard.activities">
+            {{ a }}
+          </li>
+        </ul>
+
+        <ng-template #emptyAct>
+          <div class="empty">Chưa có hoạt động</div>
+        </ng-template>
+      </div>
+    </div>
+  </ng-container>
+</div>

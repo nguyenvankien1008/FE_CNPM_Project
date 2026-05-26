@@ -1,0 +1,39 @@
+<div class="meal-sidebar open">
+
+  <div class="header">
+    <h3>Chọn suất ăn</h3>
+    <button (click)="close()">✕</button>
+  </div>
+
+  <div class="meal-list">
+
+    <div
+      class="meal-card"
+      *ngFor="let m of meals"
+      (click)="choose(m)"
+      [class.active]="selected?.id === m.id"
+    >
+
+      <h4>{{m.name}}</h4>
+
+      <p>{{m.description}}</p>
+
+      <div class="price">
+        {{m.price | number}} VND
+      </div>
+
+      <div class="selected-tag" *ngIf="selected?.id === m.id">
+        ✓ Đã chọn
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <button class="confirm" (click)="confirm()">
+      Xác nhận
+    </button>
+  </div>
+
+</div>

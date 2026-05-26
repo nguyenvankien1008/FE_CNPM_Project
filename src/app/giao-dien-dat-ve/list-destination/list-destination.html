@@ -1,0 +1,50 @@
+<div class="page-wrapper">
+  <div class="container">
+    <div class="hero-section" *ngIf="destinationInfo">
+      <div class="gallery-grid">
+        <div class="main-img">
+          <img [src]="destinationInfo.images[0]" />
+          <div class="overlay">
+            <h1>{{ destinationInfo.name }}</h1>
+            <p>{{ destinationInfo.desc }}</p>
+          </div>
+        </div>
+        <div class="sub-img" *ngFor="let img of destinationInfo.images.slice(1, 5)">
+          <img [src]="img" />
+        </div>
+      </div>
+    </div>
+
+    <div class="places-section" *ngIf="destinationInfo">
+      <h2 class="section-title">Điểm tham quan nổi bật</h2>
+      <div class="place-grid">
+        <div class="place-card" *ngFor="let p of destinationInfo.places">
+          <img [src]="p.img" />
+          <div class="place-name">{{ p.name }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flights-section">
+      <h2 class="section-title">Chuyến bay từ {{ destinationInfo?.name }}</h2>
+
+      <div *ngIf="flights.length === 0" class="empty-state">
+        Hiện chưa có chuyến bay nào từ điểm đến này.
+      </div>
+
+      <div class="flight-item-card" *ngFor="let f of flights">
+        <div class="flight-info">
+          <div class="route-badge">
+            {{ getCityName(f.fromAirport) }} ➔ {{ getCityName(f.toAirport) }}
+          </div>
+          <div class="flight-time">🕒 {{ f.departureTime }} - {{ f.arrivalTime }}</div>
+          <div class="flight-date">📅 {{ f.startDate | date: 'dd/MM/yyyy' }}</div>
+        </div>
+        <div class="flight-price">
+          <span class="price-val">{{ f.price | number }} VND</span>
+          <button class="btn-book">Chọn vé</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

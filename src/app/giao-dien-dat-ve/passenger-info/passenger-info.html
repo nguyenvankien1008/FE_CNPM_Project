@@ -1,0 +1,139 @@
+<div class="page-container">
+
+  <!-- LEFT -->
+  <div class="form-section">
+    <div class="card">
+
+      <h3>THÔNG TIN HÀNH KHÁCH</h3>
+
+
+
+<form #f="ngForm" (ngSubmit)="continue()">
+
+  <div *ngFor="let p of passengers; let i = index" class="card">
+
+    <h3>Hành khách {{ i + 1 }}</h3>
+
+    <!-- Giới tính -->
+    <div class="form-group">
+      <label>Giới tính *</label>
+      <select [(ngModel)]="p.gender" name="gender{{i}}" required>
+        <option value="MALE">Nam</option>
+        <option value="FEMALE">Nữ</option>
+      </select>
+    </div>
+
+    <!-- Họ + Tên -->
+    <div class="form-row">
+      <input type="text"
+             placeholder="Họ *"
+             [(ngModel)]="p.lastName"
+             name="lastName{{i}}"
+             required>
+
+      <input type="text"
+             placeholder="Tên *"
+             [(ngModel)]="p.firstName"
+             name="firstName{{i}}"
+             required>
+    </div>
+
+    <!-- Ngày sinh -->
+    <div class="form-group">
+      <label>Ngày sinh *</label>
+      <input type="date"
+             [(ngModel)]="p.dob"
+             name="dob{{i}}"
+             required>
+    </div>
+
+    <!-- Phone + Email -->
+    <div class="form-row">
+      <input type="text"
+             placeholder="Số điện thoại *"
+             [(ngModel)]="p.phone"
+             name="phone{{i}}"
+             required>
+
+      <input type="email"
+             placeholder="Email *"
+             [(ngModel)]="p.email"
+             name="email{{i}}"
+             required>
+    </div>
+
+    <!-- CCCD -->
+    <div class="form-group">
+      <input type="text"
+             placeholder="CMND/CCCD *"
+             [(ngModel)]="p.idNumber"
+             name="idNumber{{i}}"
+             required>
+    </div>
+
+    <!-- Địa chỉ -->
+    <div class="form-group">
+      <input type="text"
+             placeholder="Địa chỉ *"
+             [(ngModel)]="p.address"
+             name="address{{i}}"
+             required>
+    </div>
+
+    <hr>
+
+  </div>
+
+  <button type="submit"
+          class="continue-btn"
+          [disabled]="f.invalid">
+    TIẾP TỤC
+  </button>
+
+</form>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDEBAR -->
+  <div class="booking-sidebar">
+
+    <div class="sidebar-card">
+
+      <div class="sidebar-header">
+        THÔNG TIN ĐẶT CHỖ
+      </div>
+
+      <div class="sidebar-content">
+
+<div class="info-row" *ngIf="flight?.departureDateTime && flight?.arrivalDateTime">
+  <span>Thời gian bay</span>
+  <strong>
+    {{ flight.departureDateTime | date:'HH:mm dd/MM/yyyy' }}
+    →
+    {{ flight.arrivalDateTime | date:'HH:mm dd/MM/yyyy' }}
+  </strong>
+</div>
+
+        <div class="info-row">
+          <span>Hạng vé</span>
+          <strong>{{ seatClass }}</strong>
+        </div>
+
+        <div class="info-row">
+          <span>Giá vé</span>
+          <strong>{{ totalPrice | number }} VND</strong>
+        </div>
+
+      </div>
+
+      <div class="total-box">
+        Tổng tiền
+        <span>{{ totalPrice | number }} VND</span>
+      </div>
+
+    </div>
+
+  </div>
+
+
+</div>

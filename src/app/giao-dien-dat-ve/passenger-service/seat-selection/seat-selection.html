@@ -1,0 +1,164 @@
+<div class="seat-sidebar">
+
+  <!-- HEADER -->
+  <div class="top-header">
+    <span>CHỌN CHỖ NGỒI YÊU THÍCH</span>
+    <button (click)="close()">✕</button>
+  </div>
+
+  <!-- PASSENGER TABS -->
+  <div class="passenger-tabs">
+
+    <div *ngFor="let p of passengers; let i = index"
+         class="tab"
+         [class.active]="i === currentIndex"
+         [class.done]="selectedSeats[i] != null"
+         (click)="currentIndex = i">
+
+      <div class="avatar">
+        {{ i + 1 }}
+      </div>
+
+      <div class="info">
+        <div class="name">
+          Hành khách {{ i + 1 }}
+        </div>
+
+        <div class="seat" *ngIf="selectedSeats[i]">
+          Ghế: {{ selectedSeats[i].seatNumber }}
+        </div>
+
+        <div class="seat empty" *ngIf="!selectedSeats[i]">
+          Chưa chọn ghế
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div><span class="box red"></span> Ghế đặc biệt</div>
+    <div><span class="box purple"></span> Ghế tiêu chuẩn</div>
+    <div><span class="box blue"></span> Ghế chân rộng</div>
+    <div><span class="box green"></span> Bạn đang chọn</div>
+    <div><span class="box yellow"></span> Đang giữ</div>
+    <div><span class="box gray"></span> Đã thanh toán</div>
+  </div>
+
+  <!-- SEAT MAP -->
+  <div class="seat-map">
+
+    <div class="exit">Cửa thoát hiểm</div>
+
+    <div *ngFor="let row of groupedSeats; let i = index; trackBy: trackByRow"
+         class="seat-row">
+
+      <!-- LEFT -->
+      <div class="seat-group">
+        <ng-container *ngFor="let seat of row.slice(0,3); trackBy: trackBySeat">
+
+          <div class="seat"
+               [ngClass]="getSeatClass(seat)"
+               (mouseenter)="hoverSeat(seat)"
+               (mouseleave)="leaveSeat()"
+               (click)="!isBooked(seat) && selectSeat(seat)">
+
+            {{ seat.seatNumber }}
+
+            <!-- TOOLTIP -->
+            <div class="tooltip" *ngIf="hoverSeatObj?.seatId === seat.seatId">
+              <div class="title">
+                {{ getSeatLabel(seat) }}
+              </div>
+              <div class="price">
+                {{ seat.price | number }} VND
+              </div>
+            </div>
+
+          </div>
+
+        </ng-container>
+      </div>
+
+      <!-- ROW NUMBER -->
+      <div class="row-number">
+        {{ i + 1 }}
+      </div>
+
+      <!-- RIGHT -->
+      <div class="seat-group">
+        <ng-container *ngFor="let seat of row.slice(3); trackBy: trackBySeat">
+
+          <div class="seat"
+               [ngClass]="getSeatClass(seat)"
+               (mouseenter)="hoverSeat(seat)"
+               (mouseleave)="leaveSeat()"
+               (click)="!isBooked(seat) && selectSeat(seat)">
+
+            {{ seat.seatNumber }}
+
+            <!-- TOOLTIP -->
+            <div class="tooltip" *ngIf="hoverSeatObj?.seatId === seat.seatId">
+              <div class="title">
+                {{ getSeatLabel(seat) }}
+              </div>
+              <div class="price">
+                {{ seat.price | number }} VND
+              </div>
+            </div>
+
+          </div>
+
+        </ng-container>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="bottom-bar">
+
+    <!-- CURRENT SEAT -->
+    <div class="seat-price">
+
+      <ng-container *ngIf="selectedSeats[currentIndex]; else noSeat">
+
+        <div class="seat-info">
+          <span class="seat-number">
+            Ghế: {{ selectedSeats[currentIndex].seatNumber }}
+          </span>
+
+          <span class="seat-amount">
+            {{ selectedSeats[currentIndex].price | number }} ₫
+          </span>
+        </div>
+
+      </ng-container>
+
+      <ng-template #noSeat>
+        <span class="empty">Chưa chọn ghế</span>
+      </ng-template>
+
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="actions">
+
+     <button class="confirm"
+[disabled]="isSeatIncomplete()"
+  (click)="confirmSeat()">
+  Xác nhận
+</button>
+
+      <button class="cancel" (click)="close()">
+        Không, cảm ơn
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

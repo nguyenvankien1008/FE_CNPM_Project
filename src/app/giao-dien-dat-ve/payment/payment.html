@@ -1,0 +1,167 @@
+<div class="payment-page">
+  <div class="payment-wrapper">
+
+    <!-- BILL -->
+    <div class="bill-container" *ngIf="bill">
+      <div class="title">HÓA ĐƠN THANH TOÁN</div>
+
+      <!-- CHUYẾN BAY -->
+      <div class="section">
+        <h3>Chuyến bay</h3>
+        <div class="row">
+          <span>{{ bill.flight?.fromAirport }} → {{ bill.flight?.toAirport }}</span>
+          <span>{{ bill.flight?.departureDateTime | date:'HH:mm dd/MM/yyyy' }}</span>
+        </div>
+        <div class="row">
+          <span>Đến</span>
+          <span>{{ bill.flight?.arrivalDateTime | date:'HH:mm dd/MM/yyyy' }}</span>
+        </div>
+      </div>
+
+      <!-- HÀNH KHÁCH -->
+      <div class="section">
+  <h3>Hành khách</h3>
+
+ <div *ngFor="let p of passenger; let i = index" class="passenger-item">
+
+  <div class="row">
+    <strong>Hành khách {{ i + 1 }}</strong>
+  </div>
+
+  <div class="row">
+    <span>Họ tên:</span>
+    <span> {{ p.lastName }} {{ p.firstName }}</span>
+  </div>
+
+  <div class="row">
+    <span>Giới tính:</span>
+    <span>{{ p.gender }}</span>
+  </div>
+
+  <div class="row">
+    <span>Ngày sinh:</span>
+    <span>{{ p.dob | date:'dd/MM/yyyy' }}</span>
+  </div>
+
+  <div class="row">
+    <span>Quốc tịch:</span>
+    <span>{{ p.nationality }}</span>
+  </div>
+
+  <div class="row">
+    <span>SĐT:</span>
+    <span>{{ p.phone }}</span>
+  </div>
+
+  <div class="row">
+    <span>Email:</span>
+    <span>{{ p.email }}</span>
+  </div>
+
+  <div class="row">
+    <span>Ghế:</span>
+    <span>{{ selectedSeat[i]?.seatNumber }}</span>
+  </div>
+
+  <hr>
+
+</div>
+</div>
+      <!-- GHẾ -->
+      <div class="section" *ngIf="passenger.length">
+  <h3>Ghế</h3>
+
+  <div *ngFor="let s of selectedSeat; let i = index" class="row">
+    Hành khách {{ i + 1 }}: {{ s.seatNumber }}
+  </div>
+
+</div>
+      <!-- DỊCH VỤ -->
+      <div class="section">
+        <h3>Dịch vụ</h3>
+        <div *ngIf="bill.services?.length; else noService">
+          <div *ngFor="let s of bill.services" class="service-item">
+            <span>{{ s.name }}</span>
+            <span>{{ s.price | number }} VND</span>
+          </div>
+        </div>
+        <ng-template #noService>
+          <div class="row">Không có dịch vụ</div>
+        </ng-template>
+      </div>
+
+      <hr>
+
+      <!-- CHI PHÍ -->
+      <div class="section">
+        <div class="row">
+          <span>Vé</span>
+          <span>{{ bill.price?.basePrice | number }} VND</span>
+        </div>
+        <div class="row">
+          <span>Dịch vụ</span>
+          <span>{{ bill.price?.servicePrice | number }} VND</span>
+        </div>
+      </div>
+<div class="hold-banner" *ngIf="showHoldBanner">
+   Đang giữ chỗ:
+  {{ seatNumbers }}
+  <br>
+  Còn {{ timeDisplay }}
+</div>
+      <hr>
+
+      <!-- TỔNG -->
+      <div class="total">
+        Tổng: {{ bill.price?.totalPrice | number }} VND
+      </div>
+
+      <!-- BUTTON -->
+      <button class="pay-btn"
+              (click)="createPayment()"
+              [disabled]="isLoading">
+ {{ isLoading ? 'Đang xử lý...' : 'Thanh toán' }}
+      </button>
+    </div>
+
+
+
+<!-- PAYMENT STATUS (BE DECIDES) -->
+<div class="payment-status">
+
+  <div *ngIf="paymentStatus === 'PENDING'">
+     Đang chờ BE xác nhận thanh toán...
+  </div>
+
+  <div *ngIf="paymentStatus === 'PAID'">
+     BE xác nhận: Đã thanh toán
+  </div>
+
+  <div *ngIf="paymentStatus === 'FAILED'">
+     BE xác nhận: Thanh toán thất bại
+  </div>
+
+  <div *ngIf="paymentStatus === 'EXPIRED'">
+     Hết hạn thanh toán
+  </div>
+<div *ngIf="paymentMessage">
+  {{ paymentMessage }}
+</div>
+</div>
+    <!-- QR -->
+    <div class="qr-container" *ngIf="qrCode">
+      <h3>Quét QR để thanh toán</h3>
+
+      <!--  QUAN TRỌNG: KHÔNG thêm base64 -->
+      <img [src]="qrCode" width="200"/>
+
+      <div class="payment-info">
+        <p class="order">Mã đơn: {{ orderCode }}</p>
+        <p class="hint">Quét mã bằng app ngân hàng</p>
+      </div>
+
+
+    </div>
+
+  </div>
+</div>

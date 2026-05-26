@@ -1,0 +1,148 @@
+.page-container {
+  display: flex;
+  gap: 30px;
+  padding: 40px;
+  background: #f4f7fb;
+  min-height: 100vh;
+  align-items: flex-start;
+}
+
+.form-section {
+  flex: 2;
+}
+
+.card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.card h3 {
+  font-size: 20px;
+  margin-bottom: 25px;
+  font-weight: 600;
+  color: #222;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  font-size: 14px;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #444;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  background: #fafafa;
+}
+
+input:focus,
+select:focus {
+  border-color: #ffcc00;
+  background: #fff;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.2);
+}
+
+input.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched {
+  border-color: #e60000;
+  background: #fff6f6;
+}
+
+.booking-sidebar {
+  flex: 1;
+}
+
+.sidebar-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar-header {
+  background: #e60000;
+  color: #fff;
+  padding: 18px;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.sidebar-content {
+  padding: 20px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: #444;
+}
+
+.info-row strong {
+  font-weight: 600;
+  color: #111;
+}
+
+.total-box {
+  background: #e60000;
+  color: #fff;
+  padding: 18px;
+  font-weight: 600;
+  font-size: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.continue-btn {
+  width: 100%;
+  margin-top: 15px;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 600;
+  font-size: 15px;
+  background: #ffcc00;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.continue-btn:hover {
+  background: #ffdb33;
+}
+
+.continue-btn:disabled {
+  background: #ddd;
+  cursor: not-allowed;
+}
+
+@media (max-width: 992px) {
+  .page-container {
+    flex-direction: column;
+  }
+
+  .booking-sidebar {
+    order: -1;
+  }
+}
